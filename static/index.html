@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MindSense 心理陪伴系统</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">AI 心理陪伴 · 隐式 PHQ-9</p>
+        <h1>MindSense</h1>
+      </div>
+      <div class="user-box">
+        <label for="userIdInput">当前用户</label>
+        <div class="user-actions">
+          <input id="userIdInput" type="text" maxlength="64" autocomplete="off">
+          <button id="loadUserBtn" class="secondary">加载</button>
+        </div>
+        <span id="connectionStatus" class="status">连接中...</span>
+      </div>
+    </header>
+
+    <section class="notice">
+      <strong>温馨提示：</strong>本系统用于陪伴与自我觉察，不是医学诊断，也不能替代专业心理咨询或医疗服务。如你正处于危险中，请立即联系身边可信任的人或当地紧急求助渠道。
+    </section>
+
+    <main class="layout">
+      <aside class="panel sidebar">
+        <section class="card score-card">
+          <div class="card-title-row">
+            <h2>PHQ-9 概览</h2>
+            <span id="severityBadge" class="badge">未估计</span>
+          </div>
+          <div class="score-number"><span id="totalScore">0</span><small>/ 27</small></div>
+          <p class="hint">仅为对话中的初步估计，不是医学诊断。</p>
+          <div id="dimensionList" class="dimension-list"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>今日情绪日记</h2>
+            <button id="diaryBtn" class="secondary small">生成</button>
+          </div>
+          <pre id="diaryBox" class="diary-box">聊一会儿后，可以在这里生成今日情绪日记。</pre>
+          <button id="copyDiaryBtn" class="ghost small">复制日记</button>
+        </section>
+      </aside>
+
+      <section class="chat-panel panel">
+        <div id="messageList" class="messages">
+          <div class="empty-state">
+            <div class="avatar">🌿</div>
+            <h2>今天想从哪里聊起？</h2>
+            <p>可以说说最近的状态、睡眠、压力，或者任何让你挂念的事。</p>
+          </div>
+        </div>
+        <div id="riskCard" class="risk-card hidden">
+          如果你有伤害自己的冲动，请先离开危险物品，联系身边可信任的人，或拨打当地紧急求助电话。
+        </div>
+        <form id="chatForm" class="composer">
+          <textarea id="messageInput" rows="2" placeholder="输入你想说的话，Enter 发送，Shift + Enter 换行"></textarea>
+          <button id="sendBtn" type="submit">发送</button>
+        </form>
+        <p id="loadingText" class="loading hidden">MindSense 正在回复...</p>
+      </section>
+
+      <aside class="panel sidebar">
+        <section class="card">
+          <div class="card-title-row">
+            <h2>用户画像</h2>
+            <button id="refreshProfileBtn" class="secondary small">刷新</button>
+          </div>
+          <div id="profileSummary" class="profile-summary">暂无画像摘要</div>
+          <details>
+            <summary>查看完整 JSON</summary>
+            <pre id="profileJson" class="json-box">{}</pre>
+          </details>
+        </section>
+
+        <section class="card">
+          <div class="card-title-row">
+            <h2>调试信息</h2>
+            <label class="switch"><input id="debugToggle" type="checkbox"> 显示</label>
+          </div>
+          <pre id="debugBox" class="json-box hidden">{}</pre>
+        </section>
+
+        <section class="card actions-card">
+          <h2>会话操作</h2>
+          <button id="resetBtn" class="danger secondary">清空当前会话</button>
+          <p class="hint">只清空内存聊天，不删除本地画像文件。</p>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
